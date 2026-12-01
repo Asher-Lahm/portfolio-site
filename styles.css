@@ -69,6 +69,18 @@
   .contactInfo {
     width: 80vw;
   }
+
+  #p5-container {
+    width: 0px;
+    height: 0px;
+    visibility: hidden;
+  }
+
+   .p5Canvas {
+    width: 0;
+    height: 0px;
+    visibility: hidden;
+  }
 }
 
 @media (min-width: 801px) {
@@ -775,31 +787,28 @@ footer a {
 
 #burst1 {
   transform-origin: center;
-  will-change: left, bottom, transform;
-  left: calc((130vw + 130dvh) / -4);
-  bottom: calc((130vw + 130dvh) / -4);
-  width: calc((130vw + 130dvh) / 2);
-  animation: rotateCW 150s linear infinite;
+  left: calc((130vw + 130svh) / -4);
+  bottom: calc((130vw + 130svh) / -4);
+  width: calc((130vw + 130svh) / 2);
+  /*animation: rotateCW 200s linear infinite;*/
   fill: var(--burstShape1);
 }
 
 #burst2 {
   transform-origin: center;
-  will-change: left, bottom, transform;
-  right: calc((170vw + 170dvh) / -4);
-  bottom: calc((170vw + 170dvh) / -4);
-  width: calc((170vw + 170dvh) / 2);
-  animation: rotateCCW 130s linear infinite;
+  right: calc((110vw + 110svh) / -4);
+  bottom: calc((110vw + 110svh) / -4);
+  width: calc((110vw + 110svh) / 2);
+  animation: rotateCCW 300s linear infinite;
   fill: var(--burstShape2);
 }
 
 #burst3 {
   transform-origin: center;
-  will-change: left, bottom, transform;
-  left: calc((80vw + 80dvh) / -4);
-  top: calc(((80vw + 80dvh) / -4 + 60vh));
-  width: calc((80vw + 80dvh) / 2);
-  animation: rotateCCW 100s linear infinite;
+  left: calc((70vw + 70svh) / -4);
+  top: calc(((70vw + 70svh) / -4 + 50svh));
+  width: calc((70vw + 70svh) / 2);
+  animation: rotateCCW 400s linear infinite;
   fill: var(--burstShape3);
 }
 
@@ -809,6 +818,7 @@ footer a {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: paint;
 }
 
 

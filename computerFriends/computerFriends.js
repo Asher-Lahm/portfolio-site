@@ -847,6 +847,9 @@ function generateFriend() {
 }
 
 function mouseClicked() {
+  if (event.target !== document.querySelector("canvas")) {
+        return;
+    }
   if (dist(mouseX, mouseY, width, height) < 150 && transitionTimer > 30 && firstClick) {
       displayMode = !displayMode;
   } else {
