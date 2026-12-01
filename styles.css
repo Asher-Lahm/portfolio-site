@@ -177,6 +177,7 @@ canvas {
   display: flex;
   flex-direction: row;
   align-items: stretch;
+  gap: 10px;
   width: 100%;
   margin: 0px;
 }
@@ -194,8 +195,8 @@ canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 10px;
-  margin: 10px;
+  padding: 5px 30px;
+  margin: 10px 10px 10px 20px;
 }
 
 .openButton:hover {
@@ -551,7 +552,7 @@ nav a:hover {
 
 .projectTitle {
   font-size: clamp(10px, 7vw, 3.2rem);
-  margin: 10px 0px 10px 15px;
+  margin: 10px 0px 0px 15px;
   display: inline-block;
 }
 
@@ -573,6 +574,10 @@ nav a:hover {
   color: var(--textColor);
   text-decoration: none;
   transition: transform 200ms ease;
+}
+
+.fa {
+  margin: 0px;
 }
 
 .warning {
