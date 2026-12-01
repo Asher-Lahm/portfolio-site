@@ -705,7 +705,7 @@ function updateColorScheme(toggleDark) {
 function keyPressed() {
   if (micStarted) {
     if (!textInputMode) {
-      if (keyCode === 32) { //space
+      if (key.toLowerCase() === "q") {
         if (!full) {
           if (keyIsDown(SHIFT)) {
             updateColorScheme(true);
@@ -791,7 +791,7 @@ function keyPressed() {
           lyricToggleOn = false;
           lyricTimer = lyricTimerMin;
         }
-      } else if (key.toLowerCase() == "c") {
+      } else if (key.toLowerCase() == "v") {
         shapeSpawnTimer += shapeSpawnTimerMax;
         if (keyIsDown(SHIFT)) {
           shapeSpawnTimer += shapeSpawnTimerMax * 2;
@@ -828,12 +828,12 @@ function keyPressed() {
         if (full) {
           lyricShown = false;
         }
-      } else if (key.toLowerCase() == "s") {
+      } else if (key.toLowerCase() == "c") {
         animationSpeed += surgeSpeedMax;
         if (keyIsDown(SHIFT)) {
           animationSpeed += surgeSpeedMax * 2;
         }
-      } else if (key == "v") {
+      } else if (key == "e") {
         swapColors = !swapColors;
         if (swapColors) {
           swapColorScheme.updateColors(colorScheme.mainHue, dark, colorSchemeIndex, true);
