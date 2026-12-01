@@ -277,6 +277,7 @@ canvas {
   border-width: 0px;
   padding: 0px 5px;
   justify-content: space-between;
+  overflow-x: hidden;
 }
 
 .headerLeft {
@@ -712,7 +713,7 @@ nav a:hover {
 
 .footer-wave {
     position: absolute;
-    bottom: 99.9%;
+    bottom: 99.8%;
     left: 0;
 
     width: 100%;
