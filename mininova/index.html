@@ -6,6 +6,7 @@
         <meta name="description" content="Peruse my projects and see some cool art and software!">
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="/styles.css?v=8" />
+        <link rel="stylesheet" href="ministyles.css?v=8" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="icon" type="image/x-icon" href="/images/logo.svg">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +26,8 @@
             <div class="headerInfo">
                 <div class="headerLeft">
                     <div class="logo">
-                        <img id="logo1" src="/images/lil fella.svg" alt="A creature of some kind made up of basic text characters with a pentagon-shaped nose.">
-                        <img id="logo2" src="/images/lil fella happi.svg" aria-hidden="true">
+                        <svg id="logo1" viewBox ="0 0 40 21.44" aria-hidden="true"><use href="/images/symbols.svg#lilfella"/></svg>
+                        <svg id="logo2" viewBox ="0 0 40 21.44" aria-hidden="true"><use href="/images/symbols.svg#lilfellahappy"/></svg>
                     </div>
                     <h1 ><a id="headerText" href="/">Asher Lahm</a></h1>
                 </div>
@@ -42,16 +43,18 @@
         </header>
         <div class="backgroundElements" aria-hidden="true">
             <div class="gradientBackground"></div>
-            <img class="burst" src="/images/burst_W10_D18_R50_G140_B240.svg" alt="" id="burst3" />
-            <img class="burst" src="/images/burst_W11_D30_R40_G60_B150.svg" alt="" id="burst2" />
-            <img class="burst" src="/images/burst_W9_D15_R50_G180_B230.svg" alt="" id="burst1" />
+            <svg class="burst" id="burst3" viewBox ="0 0 600 600" aria-hidden="true"><use href="/images/symbols.svg#burst3"/></svg>
+            <svg class="burst" id="burst2" viewBox ="0 0 600 600" aria-hidden="true"><use href="/images/symbols.svg#burst2"/></svg>
+            <svg class="burst" id="burst1" viewBox ="0 0 600 600" aria-hidden="true"><use href="/images/symbols.svg#burst1"/></svg>
         </div>
         <main>
             <div class="mainContent">
                 <div class="divider"></div>
-                <h2 class="bigProjectTitle">Computer Friends</h2>
+                <h2 class="bigProjectTitle">mininova</h2>
                 <div id="p5-container"></div>
-                <script src="computerFriends.js"></script>
+                
+                <script src="mininova.js"></script>
+                <button id="fullscreenButton" aria-label="toggle fullscreen">⛶ Fullscreen</button>
             </div>
             <div class="divider"></div>
             <div class="outSection">
@@ -64,32 +67,58 @@
                 <div class="showcase">
                     <div class="divider"></div>
                     <div class="describeProject">
-                        <h3 class="outSectionTitle">About Computer Friends</h3>
+                        <h3 class="outSectionTitle">mininova controls</h3>
                         <div class="projectDetails">
-                            <div class="articleImages">
-                                <img src="/images/computerFriends/computerFriendsScreenshot2.avif" alt="computer friends project image. A collection of green patterns float in a white void, with a bold hot pink pattern overlayed on top.">
+                            <div class="projectDescription">
+                                <p style="font-weight: 600;">Centerpiece Controls</p>
+                                <p><span style="font-weight: 500;">(Click)</span> - Move centerpiece to mouse location</p>
+                                <p><span style="font-weight: 500;">(f)</span> - Toggle Zoom Mode</p>
+                                <p><span style="font-weight: 500;">(Space (Zoom Mode))</span> - Create a shape burst</p>
+                                <p><span style="font-weight: 500;">(g)</span> - Apply gravity to centerpiece</p>
+                                <p><span style="font-weight: 500;">(Shift + q)</span> - switch from light to dark mode</p>
+                                <p><span style="font-weight: 500;">(e)</span> - invert saturation</p>
+                                <p style="font-weight: 600;">Color Controls</p>
+                                <p><span style="font-weight: 500;">(w/s)</span> - Jump forward or backward in hue</p>
+                                <p><span style="font-weight: 500;">(a/d)</span> - Slow or quicken the gradual change in hue</p>
+                                <p><span style="font-weight: 500;">(q)</span> - Switch color schemes</p>
+                                <p><span style="font-weight: 500;">(Shift + q)</span> - Switch from light to dark mode</p>
+                                <p><span style="font-weight: 500;">(e)</span> - Invert saturation</p>
+                                
                             </div>
                             <div class="projectDescription">
-                                <p>Computer Friends is an interactive art piece that generates collections of shapes called "friends"!</p>
-                                <p>The idea behind this project was to create a whimsical creature generator that creates unique digital beings, each with distinct attributes and personality.</p>
-                                <p>I was inspired by digital pets from games like Wobbledogs, where the random traits of digital dogs makes each one feel uniquely special and endearing. Another inspiration was Cary Huang's evolution simulations on Youtube, where abstract simulated creatures seemingly develop emergent storylines and personalities.</p>
-                                <p>I found it fascinating how storylines and genuine emotional connections could emerge from entities composed of just data and simple rules. With Computer Friends, I wanted to explore that same idea, and make people feel empathy for something as abstract and data-driven as a collection of shapes and patterns!</p>
-                                <p>A major visual inspiration for the project were barn quilts. These are traditional American quilts displayed on barns, and feature vibrant colors and bold geometric designs. I've always loved the distinct geometric look of quilts, and it's a medium I'd love to explore further some day.</p>
+                                <p style="font-weight: 600;">Lyric Controls</p>
+                                <p><span style="font-weight: 500;">(p)</span> - Begin Lyric Mode (anything typed will be added to the lyric list)</p>
+                                <p><span style="font-weight: 500;">(Enter (Lyric Mode))</span> - Exit Lyric Mode and confirm lyrics</p>
+                                <p><span style="font-weight: 500;">(Enter)</span> - Display lyrics one word at a time</p>
+                                <p><span style="font-weight: 500;">(Shift + Enter)</span> - Hide lyrics</p>
+                                <p style="font-weight: 600;">Intensity Controls</p>
+                                <p><span style="font-weight: 500;">(i)</span> - Increase intensity (incremental)</p>
+                                <p><span style="font-weight: 500;">(Shift + i)</span> - Reset intensity</p>
+                                <p><span style="font-weight: 500;">(c)</span> - Speed surge (+Shift for greater effect)</p>
+                                <p><span style="font-weight: 500;">(v)</span> - Shape spawn burst (+Shift for greater effect)</p>
+                                <p><span style="font-weight: 500;">(b)</span> - Size surge (+Shift for greater effect)</p>
+                                <p><span style="font-weight: 500;">(t)</span> - Chaos mode (incremental)</p>
+                                <p><span style="font-weight: 500;">(Shift + t)</span> - End chaos mode</p>
+                                <p><span style="font-weight: 500;">(r)</span> Reset intensity/chaos</p>
+                                <p><span style="font-weight: 500;">(Shift + r)</span> Reset intensity/chaos and color scheme</p>
                             </div>
+                            <h3 class="outSectionTitle">About mininova</h3>
                         </div>
                         <div class="projectDetails">
                             <div class="projectDescription">
-                                <p>I began development reusing code I had developed to generate shapes in a grid. I had made it expandable and modular for easy integration into future projects.</p>
-                                <p>I created a simple generator that made entirely random patterns. However, pure randomness often didn't look very appealing and had very little character. The next step would be to refine the randomness.</p>
-                                <p>I decided that these friends needed some kind of focus point, almost like a face! I gave each friend a simple and bold main pattern that sits on top. This gives the viewer something to focus on. I then added some random chances for certain modifications. Some patterns might be all circles or all squares. Some may be dense, sparse, or even striped! These adjustments gave each friends far more personality. They all still felt random, but not uniform.</p>
-                                <p>This project was displayed at the December 2025 Open Studios at the Johnny Carson Center for Emerging Media Arts. I observed as people generated new Computer Friends and reacted to each one! Some were mesmerized by certain color schemes, while others found the ones with chaotic movements and odd shapes to be funny. The mix of reactions was just what I had wanted to hear. It brought me so much joy to see others interacting with my work!</p>
+                                <p>Mininova's development began with me experimenting with sound reactivity in p5js. Early demos of the project featured just the shapes (re-used from computer friendsd) that move towards the center of the screen. I decided that the project needed a centerpiece to feel complete, so I added the burst in the center!</p>
+                                <p>As I continued to experiment with p5js, I became interested in the idea of animating using math and lerp functions. I soon added the ability to click the screen to make the centerpiece grow and shink into a new position. This movement was just so incredibly fun to me, and I was obsessed with it! I knew I had to keep working on this project and adding new features!</p>
+                                <p>These burst shapes also became one of my favorite shapes thanks to how dynamic they are! They've become a bit of a motif in my work. I've ported them to many programs to use them in my motion graphics, including to After Effects, Touch Designer, and Illustrator.</p>
+                                <p>I continued to persue the ideas that sounded fun and visually striking to add to this visualizer. Changing colors, color palettes, intensity levels, lyrics, and different modes with gravity, inverted colors, and full screen heavy impact beats. It ended up having quite a few features, and it's quite the dynamic visualizer now!</p>
+                                <p>After a few months of work, I performed this project to music live at the Spring 2025 Open Studios event at the Johnny Carson Center for Emerging Media Arts!</p>
+                                <p>In it's current state, it's not friendly to users who want to try it with their own music uploads, however I'd like to make a revised version in the future that allows for custom songs. Maybe in TouchDesigner? I've been using it a lot recently to make new visualizers.</p>
                             </div>
                             <div class="articleImages">
                                 <div class="halfImageContainer">
-                                    <img src="/images/computerFriends/experiment.avif" alt="An early test from before Computer Friends that used the same shape generation system to create grids of shapes and apply glowing effects to them.">
-                                    <img src="/images/computerFriends/barnQuilts.avif" alt="An early test from before Computer Friends that used the same shape generation system to create grids of shapes and apply glowing effects to them.">
+                                    <img src="/images/mininova/miniProg1.avif" alt="An early version of mininova without the centerpiece, and just some shapes coming in from the edges of the screen.">
+                                    <img src="/images/mininova/miniProg2.avif" alt="An early version of mininova lacking sound reactivity of the centerpiece and all extra controls">
                                 </div>
-                                <img src="/images/computerFriends/compFriendsIrl.avif" alt="A photo of me next to a television screen displaying a computer friend. Taken at the Johnny Carson Center for Emerging Media Arts during the 2025 Open Studios.">
+                                <img src="/images/mininova/miniDemo.avif" alt="A photo of mininova being displayed at Open Studios.">
                             </div>
                         </div>
                     </div>

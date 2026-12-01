@@ -1,5 +1,7 @@
 :root {
   --textColor: #FFFFFF;
+  --headerTextColor: #FFFFFF;
+  --hoverHeaderColor: #b2e7f5;
   --titleColor: #FFFFFF;
   --linkColor: #FFFFFF;
   --hoverColor: #b2e7f5;
@@ -8,6 +10,8 @@
   --backgroundSecondaryColor: #253063;
   --headerColor: #2949b3;
   --headerBottom: #285ab6;
+  --openButtonColor: #2bb8bd;
+  --openButtonHoverColor: #63e4e9;
   --footerTop: #4664b8;
   --footerColor: #161133;
   --footerHeaderColor: #e0def5;
@@ -21,6 +25,10 @@
   --motionButtonHoverColor: rgb(123, 48, 184);
   --buttonSectionColor: #cfecea;
   --buttonSectionText: #1b1b3d;
+  --burstShape1: rgb(50,180,230);
+  --burstShape2: rgb(40,60,150);
+  --burstShape3: rgb(50,140,240);
+
   --contentWidth: 70dvw;
   --wideContentWidth: 90dvw;
   /*
@@ -31,6 +39,7 @@
   --bigMargin: 30px;
   --smallMargin: 10px;
   --borderCurve: 20px;
+  --buttonCurve: 10px;
   --borderWidth: 10px;
 }
 
@@ -89,6 +98,7 @@ html {
   font-family: Rubik, Arial, sans-serif;
   font-style: normal;
   background: var(--headerColor);
+  overscroll-behavior: none;
 }
 
 *, *::before, *::after {
@@ -143,6 +153,56 @@ canvas {
   margin: auto;
 }
 
+#fullscreenButton {
+  margin: var(--smallMargin) auto;
+  background-color: #404040;
+  padding: 15px;
+  font-size: 20px;
+  color: white;
+  display: block;
+  border-radius: 10px;
+  min-height: 0px;
+  text-decoration: none;
+  transition: transform, 0.1s ease, background-color 0.2s ease;
+  filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.4));
+  border: none;
+}
+
+#fullscreenButton:hover {
+  background-color: #5e5e5e;
+  transform: scale(1.05);
+}
+
+.titleButton {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  margin: 0px;
+}
+
+.openButton {
+  font-size: clamp(10px, 1.5em, 2rem);
+  font-weight: 400;
+  background-color: var(--openButtonColor);
+  color: var(--textColor);
+  border-radius: var(--buttonCurve);
+  text-decoration: none;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.4));
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  margin: 10px;
+}
+
+.openButton:hover {
+  background-color: var(--openButtonHoverColor);
+  transform: scale(1.05);
+}
+
 .projectPageShowcase {
   border: white;
   background-color: rgba(255, 255, 255, 0.25);
@@ -192,17 +252,19 @@ canvas {
 
 .header-content {
   overflow-x: hidden;
+  color: var(--headerTextColor);
 }
 
 .header-wave {
     position: absolute;
-    top: 100%;
+    top: 99.9%;
     left: 0;
 
     width: 100%;
     height: clamp(10px, 4vw, 50px);
 
     display: block;
+    fill: var(--headerColor);
     
 }
 
@@ -242,6 +304,7 @@ canvas {
   font-size: clamp(10px, 9vw, 7rem);
   margin: var(--bigMargin) auto 10px auto;
   text-align: center;
+  color: var(--textColor);
 }
 
 header nav ul {
@@ -254,10 +317,11 @@ header nav ul {
   height: 100%;
   list-style: none;
   gap: 20px;
+  
 }
 
 nav a {
-  color: var(--textColor);
+  color: var(--headerTextColor);
   display: inline-block;
   text-decoration: none;
   font-size: 1.2rem;
@@ -266,12 +330,12 @@ nav a {
 
 nav a:hover {
   transform: scale(1.1);
-  animation: 1s linear infinite colorPulse;
+  animation: 1s linear infinite colorPulseHeader;
 }
 
 
 #headerText {
-  color: var(--textColor);
+  color: var(--headerTextColor);
   display: inline-block;
   font-optical-sizing: auto;
   font-weight: 700;
@@ -284,7 +348,7 @@ nav a:hover {
 
 #headerText:hover {
   transform: scale(1.1);
-  animation: 1s linear infinite colorPulse;
+  animation: 1s linear infinite colorPulseHeader;
 }
 
 
@@ -292,9 +356,10 @@ nav a:hover {
   position: relative;
   width: clamp(50px, 20vw, 100px);
   height: 35px;
+  fill: var(--headerTextColor);
 }
 
-.logo img {
+.logo svg {
   position: absolute;
   top: 0;
   left: 0;
@@ -303,21 +368,28 @@ nav a:hover {
 }
 
 #logo2 {
-  opacity: 0;
+  fill: var(--headerTextColor);
+  fill-opacity: 0;
 }
 
 .logo:hover #logo1 {
-  opacity: 0;
+  fill-opacity: 0;
 }
 
 .logo:hover #logo2 {
-  opacity: 1;
+  fill-opacity: 1;
 }
 
 @keyframes colorPulse {
     0% {color: var(--textColor);}
     50% {color: var(--hoverColor);}
     100% {color: var(--textColor);}
+}
+
+@keyframes colorPulseHeader {
+    0% {color: var(--headerTextColor);}
+    50% {color: var(--hoverHeaderColor);}
+    100% {color: var(--headerTextColor);}
 }
 
 .describeProject {
@@ -346,10 +418,6 @@ nav a:hover {
   color: var(--textColor);
 }
 
-.showcaseElement * {
-  padding: 0px;
-  margin: 0px;
-}
 
 .projectImages {
   display:flex;
@@ -427,6 +495,7 @@ nav a:hover {
   flex-wrap: wrap;
   margin: var(--bigMargin) auto;
   gap: var(--bigMargin);
+  margin-top: 10px;
   margin-bottom: var(--bigMargin);
 }
 
@@ -481,7 +550,6 @@ nav a:hover {
 }
 
 .projectTitle {
-  margin: 0px;
   font-size: clamp(10px, 7vw, 3.2rem);
   margin: 10px 0px 10px 15px;
   display: inline-block;
@@ -639,7 +707,7 @@ nav a:hover {
 
 .footer-wave {
     position: absolute;
-    bottom: 100%;
+    bottom: 99.9%;
     left: 0;
 
     width: 100%;
@@ -648,6 +716,7 @@ nav a:hover {
     display: block;
     fill: var(--footerTop);
 }
+
 
 .footer-content {
   width: 100%;
@@ -699,30 +768,36 @@ footer a {
 }
 
 #burst1 {
+  transform-origin: center;
   will-change: left, bottom, transform;
   left: calc((130vw + 130dvh) / -4);
   bottom: calc((130vw + 130dvh) / -4);
   width: calc((130vw + 130dvh) / 2);
   animation: rotateCW 150s linear infinite;
+  fill: var(--burstShape1);
 }
 
 #burst2 {
+  transform-origin: center;
   will-change: left, bottom, transform;
   right: calc((170vw + 170dvh) / -4);
   bottom: calc((170vw + 170dvh) / -4);
   width: calc((170vw + 170dvh) / 2);
   animation: rotateCCW 130s linear infinite;
+  fill: var(--burstShape2);
 }
 
 #burst3 {
+  transform-origin: center;
   will-change: left, bottom, transform;
   left: calc((80vw + 80dvh) / -4);
   top: calc(((80vw + 80dvh) / -4 + 60vh));
   width: calc((80vw + 80dvh) / 2);
   animation: rotateCCW 100s linear infinite;
+  fill: var(--burstShape3);
 }
 
-.backgroundElements .burst {
+.burst {
   position: fixed;
   transform-origin: center;
   z-index: -1;

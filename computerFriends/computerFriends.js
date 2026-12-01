@@ -9,11 +9,11 @@ let timer = 0;
 let animationTimer = 0;
 let transitionTimer = 0;
 let menuScale = 1;
-let scroll = 0;
+let scrollApp = 0;
 let currentFriendNumber;
 let menuMargin = 0;
 let buttonSize = 0;
-let scrollButtonAmount = 0;
+let scrollAppButtonAmount = 0;
 let menuButtonSize = 0;
 let windowSizeX = 0;
 let windowSizeY = 0;
@@ -856,7 +856,7 @@ function mouseClicked() {
       let posX = menuMargin;
       let posY = menuMargin;
       for(let i = 0; i < friendArray.length; i++) {
-        if(mouseX > posX && mouseY > posY + scroll && mouseX < posX + buttonSize && mouseY < posY + buttonSize + scroll) {
+        if(mouseX > posX && mouseY > posY + scrollApp && mouseX < posX + buttonSize && mouseY < posY + buttonSize + scrollApp) {
           displayMode = false;
           currentFriendNumber = i;
           currentFriend = friendArray[currentFriendNumber];
@@ -875,14 +875,14 @@ function keyPressed() {
   if (keyCode === 32) {
     generateFriendTrigger();
   }
-  if (keyCode === 40 && displayMode) {
-    scroll -= scrollButtonAmount;
-  } else if (keyCode === 38 && displayMode) {
-    scroll += scrollButtonAmount;
-  } else if (keyCode === 37 && !displayMode && currentFriendNumber > 0) {
+  if (key === "s" && displayMode) {
+    scrollApp -= scrollAppButtonAmount;
+  } else if (key === "w" && displayMode) {
+    scrollApp += scrollAppButtonAmount;
+  } else if (key === "a" && !displayMode && currentFriendNumber > 0) {
     currentFriendNumber -= 1;
     currentFriend = friendArray[currentFriendNumber];
-  } else if (keyCode === 39 && !displayMode && currentFriendNumber < friendArray.length - 1) {
+  } else if (key === "d" && !displayMode && currentFriendNumber < friendArray.length - 1) {
     currentFriendNumber += 1;
     currentFriend = friendArray[currentFriendNumber];
   } else if (key === "m" && transitionTimer > 30 && firstClick) {
@@ -903,7 +903,7 @@ function generateFriendTrigger() {
     displayMode = false;
 }
 
-function preventSpaceScroll(e) {
+function preventSpacescrollApp(e) {
   if (e.code === "Space") {
     e.preventDefault();
   }
@@ -929,11 +929,11 @@ function setup() {
   textAlign(CENTER);
   canvas.parent(container);
   canvas.elt.addEventListener("mouseenter", () => {
-    window.addEventListener("keydown", preventSpaceScroll);
+    window.addEventListener("keydown", preventSpacescrollApp);
   });
 
   canvas.elt.addEventListener("mouseleave", () => {
-    window.removeEventListener("keydown", preventSpaceScroll);
+    window.removeEventListener("keydown", preventSpacescrollApp);
   });
   windowResized();
   instructionTextPos = width / 2;
@@ -942,12 +942,13 @@ function setup() {
 function resizeThings() {
   menuMargin = width / 40;
   buttonSize = width / 4 - (menuMargin / 2);
-  scrollButtonAmount = width / 8;
+  scrollAppButtonAmount = width / 8;
   menuButtonSize = width / 8;
   buttonTextSize = width / 27;
   shapeButtonPadding = width / 27;
   minDimension = min(width, height);
   friendWidthMult = minDimension / 700;
+  friendButtonWidthMult = buttonSize / 180;
   friendLocX = (width - (400 * friendWidthMult)) / 2;
   friendLocY = (height - (400 * friendWidthMult)) / 2;
   friendSimpleY = (width / 20);
@@ -963,28 +964,29 @@ function draw() {
   if (displayMode) {
     let posX = menuMargin * 2.5;
     let posY = menuMargin * 2.5;
-    let rows = int(friendArray.length / 4) + 1;
-    let maxScroll = - ((rows * menuButtonSize) - width - menuMargin * 1.5);
-    if (maxScroll > 0) {
-      maxScroll = 0;
+    let rows = int((friendArray.length - 1) / 4) + 1;
+    let maxscrollApp = -(((rows - 1) * (buttonSize)));
+    if (maxscrollApp > 0) {
+      maxscrollApp = 0;
     }
     
-    if (scroll > 0) {
-      scroll = 0;
-    } else if (scroll < maxScroll) {
-      scroll = maxScroll;
+    if (scrollApp > 0) {
+      scrollApp = 0;
+    } else if (scrollApp < maxscrollApp) {
+      scrollApp = maxscrollApp;
     }
     //This for loop here helps to navigate the menu. It keeps track of which friend your mouse is currently hovering over and highlights it.
     for(let i = 0; i < friendArray.length; i++) {
       push();
       translate(posX, posY);
-      translate(0, scroll);
-      if (mouseX > posX - shapeButtonPadding && mouseY > posY + scroll - shapeButtonPadding && mouseX < posX + buttonSize - shapeButtonPadding && mouseY < posY + buttonSize -shapeButtonPadding + scroll) {
+      translate(0, scrollApp);
+      if (mouseX > posX - shapeButtonPadding && mouseY > posY + scrollApp - shapeButtonPadding && mouseX < posX + buttonSize - shapeButtonPadding && mouseY < posY + buttonSize -shapeButtonPadding + scrollApp) {
         fill(90);
         noStroke();
         rect(-shapeButtonPadding, -shapeButtonPadding, buttonSize, buttonSize, 20);
       }
-      friendArray[i].drawFriendSimple(friendSimpleY, friendSimpleY, friendWidthMult);
+      print(friendWidthMult)
+      friendArray[i].drawFriendSimple(friendSimpleY + menuMargin, friendSimpleY + menuMargin, friendButtonWidthMult);
       pop();
       posX += buttonSize;
       if (i % 4 == 3) {
@@ -992,9 +994,9 @@ function draw() {
         posX = menuMargin * 2.5;
       }
     }
-    instructions += "(click) generate another friend   (m) back"
+    instructions += "(click) view friend   (m) back"
     if (friendArray.length >= 16) {
-      instructions += "   (up/down) scroll";
+      instructions += "   (w/s) scroll";
     }
   } else if (firstClick) {
     currentFriend.drawFriend(friendLocX, friendLocY, friendWidthMult);
@@ -1009,10 +1011,10 @@ function draw() {
     instructions += "(click) generate a friend";
   }
   if (currentFriendNumber != 0 && firstClick && !displayMode) {
-    instructions += "   (left) previous friend";
+    instructions += "   (a) previous friend";
   }
   if (currentFriendNumber != friendArray.length - 1 && firstClick && !displayMode) {
-    instructions += "   (right) next friend";
+    instructions += "   (d) next friend";
   }
   fill(100);
   rect(0, height - 20, width - 20, 20);

@@ -1,0 +1,45 @@
+
+:root {
+  --textColor: #FFFFFF;
+  --headerTextColor: #FFFFFF;
+  --hoverHeaderColor: #b2e7f5;
+  --titleColor: #FFFFFF;
+  --linkColor: #FFFFFF;
+  --hoverColor: #b2e7f5;
+  --highlightColor: #f0ba28;
+  --backgroundColor: #943152;
+  --backgroundSecondaryColor: #5e182a;
+  --headerColor: #1ba891;
+  --headerBottom: #285ab6;
+  --openButtonColor: #478db8;
+  --openButtonHoverColor: #33b95b;
+  --footerTop: #4dcfc4;
+  --footerColor: #0c203a;
+  --footerHeaderColor: #e0def5;
+  --footerTextColor: #f7f6ff;
+  --footerLinkColor: #da0960;
+  --bottomTextColor: #3a316e;
+  --backButtonColor: #f56;
+  --softwareButtonColor: rgb(21, 145, 150);
+  --softwareButtonHoverColor: rgb(78, 196, 123);
+  --motionButtonColor: rgb(84, 30, 184);
+  --motionButtonHoverColor: rgb(123, 48, 184);
+  --buttonSectionColor: #96ccc8;
+  --buttonSectionText: #1b1b3d;
+  --burstShape1: rgb(170, 64, 105);
+  --burstShape2: rgb(109, 41, 58);
+  --burstShape3: rgb(50, 240, 224);
+
+  --contentWidth: 70dvw;
+  --wideContentWidth: 90dvw;
+  /*
+  --showcasePanelWidth: calc((var(--contentWidth) / 3) - 10px);
+  */
+  --showcasePanelWidth: var(--contentWidth);
+  --showcasePanelHeight: 70dvh;
+  --bigMargin: 30px;
+  --smallMargin: 10px;
+  --borderCurve: 20px;
+  --buttonCurve: 10px;
+  --borderWidth: 10px;
+}
