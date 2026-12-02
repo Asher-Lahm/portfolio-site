@@ -29,17 +29,4 @@
   --burstShape1: #223044;
   --burstShape2: #233e48;
   --burstShape3: #f8af2d;
-
-  --contentWidth: 70dvw;
-  --wideContentWidth: 90dvw;
-  /*
-  --showcasePanelWidth: calc((var(--contentWidth) / 3) - 10px);
-  */
-  --showcasePanelWidth: var(--contentWidth);
-  --showcasePanelHeight: 70dvh;
-  --bigMargin: 30px;
-  --smallMargin: 10px;
-  --borderCurve: 20px;
-  --buttonCurve: 10px;
-  --borderWidth: 10px;
 }

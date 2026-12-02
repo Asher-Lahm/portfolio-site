@@ -29,17 +29,4 @@
   --burstShape1: rgb(170, 64, 105);
   --burstShape2: rgb(109, 41, 58);
   --burstShape3: rgb(50, 240, 224);
-
-  --contentWidth: 70dvw;
-  --wideContentWidth: 90dvw;
-  /*
-  --showcasePanelWidth: calc((var(--contentWidth) / 3) - 10px);
-  */
-  --showcasePanelWidth: var(--contentWidth);
-  --showcasePanelHeight: 70dvh;
-  --bigMargin: 30px;
-  --smallMargin: 10px;
-  --borderCurve: 20px;
-  --buttonCurve: 10px;
-  --borderWidth: 10px;
 }
