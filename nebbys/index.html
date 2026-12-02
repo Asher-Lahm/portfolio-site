@@ -5,7 +5,8 @@
         <meta charset="UTF-8">
         <meta name="description" content="Peruse my projects and see some cool art and software!">
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="/styles.css?v=21" />
+        <link rel="stylesheet" href="/styles.css?v=22" />
+        <link rel="stylesheet" href="nebbystyle.css?v=22" />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="icon" type="image/x-icon" href="/images/logo.svg">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,10 +49,8 @@
         </div>
         <main>
             <div class="mainContent">
-                <div class="divider"></div>
-                <h2 class="bigProjectTitle">Computer Friends</h2>
-                <div id="p5-container"></div>
-                <script src="computerFriends.js"></script>
+                <h2 class="bigProjectTitle">Nebby's Intro</h2>
+                <iframe class="centralVideo" src="https://www.youtube.com/embed/pyQhkYifzvY?si=96PzKxsXxZeULR-c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <div class="divider"></div>
             <div class="outSection">
@@ -64,32 +63,25 @@
                 <div class="showcase">
                     <div class="divider"></div>
                     <div class="describeProject">
-                        <h3 class="outSectionTitle">About Computer Friends</h3>
+                        <h3 class="outSectionTitle">About this Project</h3>
                         <div class="projectDetails">
-                            <div class="articleImages">
-                                <img src="/images/computerFriends/computerFriendsScreenshot2.avif" alt="computer friends project image. A collection of green patterns float in a white void, with a bold hot pink pattern overlayed on top.">
-                            </div>
-                            <div class="projectDescription">
-                                <p>Computer Friends is an interactive art piece that generates collections of shapes called "friends"!</p>
-                                <p>The idea behind this project was to create a whimsical creature generator that creates unique digital beings, each with distinct attributes and personality.</p>
-                                <p>I was inspired by digital pets from games like Wobbledogs, where the random traits of digital dogs makes each one feel uniquely special and endearing. Another inspiration was Cary Huang's evolution simulations on Youtube, where abstract simulated creatures seemingly develop emergent storylines and personalities.</p>
-                                <p>I found it fascinating how storylines and genuine emotional connections could emerge from entities composed of just data and simple rules. With Computer Friends, I wanted to explore that same idea, and make people feel empathy for something as abstract and data-driven as a collection of shapes and patterns!</p>
-                                <p>A major visual inspiration for the project were barn quilts. These are traditional American quilts displayed on barns, and feature vibrant colors and bold geometric designs. I've always loved the distinct geometric look of quilts, and it's a medium I'd love to explore further some day.</p>
-                            </div>
-                        </div>
-                        <div class="projectDetails">
-                            <div class="projectDescription">
-                                <p>I began development reusing code I had developed to generate shapes in a grid. I had made it expandable and modular for easy integration into future projects.</p>
-                                <p>I created a simple generator that made entirely random patterns. However, pure randomness often didn't look very appealing and had very little character. The next step would be to refine the randomness.</p>
-                                <p>I decided that these friends needed some kind of focus point, almost like a face! I gave each friend a simple and bold main pattern that sits on top. This gives the viewer something to focus on. I then added some random chances for certain modifications. Some patterns might be all circles or all squares. Some may be dense, sparse, or even striped! These adjustments gave each friends far more personality. They all still felt random, but not uniform.</p>
-                                <p>This project was displayed at the December 2025 Open Studios at the Johnny Carson Center for Emerging Media Arts. I observed as people generated new Computer Friends and reacted to each one! Some were mesmerized by certain color schemes, while others found the ones with chaotic movements and odd shapes to be funny. The mix of reactions was just what I had wanted to hear. It brought me so much joy to see others interacting with my work!</p>
-                            </div>
                             <div class="articleImages">
                                 <div class="halfImageContainer">
-                                    <img src="/images/computerFriends/experiment.avif" alt="An early test from before Computer Friends that used the same shape generation system to create grids of shapes and apply glowing effects to them.">
-                                    <img src="/images/computerFriends/barnQuilts.avif" alt="An early test from before Computer Friends that used the same shape generation system to create grids of shapes and apply glowing effects to them.">
+                                    <img src="/images/nebby/shapes.avif" alt="A screenshot showing an example usage of my custom shapes in my project.">
+                                    <img src="/images/nebby/fontsheet.avif" alt="A screenshot showing the glyphs in my custom-made shape font.">
+
                                 </div>
-                                <img src="/images/computerFriends/compFriendsIrl.avif" alt="A photo of me next to a television screen displaying a computer friend. Taken at the Johnny Carson Center for Emerging Media Arts during the 2025 Open Studios.">
+                                <img src="/images/nebby/shapeEx.avif" alt="A screenshot showing the topology of the second boss.">
+                            </div>
+                            <div class="projectDescription">
+                                <p>This project was made as a submission to be the intro to the Nebby's, a showcase of student films from the Johnny Carson School of Film. At the time, I wanted to make something exciting and punchy with a lot of moving parts. I had been playing a lot of Geometry Dash at the time and seeing a lot of pretty motion graphics in this vein. Looking back, I think a different more conserved approach may have won me the competiton, although it certainly wouldn't have been as fun to create! Making this project was a blast.</p>
+                                <p>I reused some of my favorite shapes from both <a href="/computerFriends/">Computer Friends</a> and <a href="/mininova/">mininova</a> for this project, and it was my first time exporting them to another program and animating with them! For one effect where the shapes race across the screen, I actually converted the SVGs of the shapes into a font and animated them using the text animators in After Effects! I was very proud of this solution! It achieved the effect I was looking for very efficiently. I do wish I could use those text animators on things other than text, though...</p>
+                                <p>This project really gave me a lot of freedom to just experiment with After Effects and incorporate other mediums as well! I did a lot with After Effects expressions, even porting my favorite customizable burst shape into the program. I rendered some effects in Blender, made a lot of 2D vector assets in Illustrator, and even experimented with Touch Designer to give the background some subtle texture throughout the animation.</p>
+                                <p>I ended up losing the vote for the competition by a single point, but I have to be honest. I'm happy that I didn't win. My project just didn't have the right energy for the context, and I had mainly used the project as an excuse to explore my own abiltiies further. In the future, I hope to create more animations that focus less on demonstrating my own technical ability, and more on establishing a mood and telling a story!</p>
+                                <div class="divider"></div>
+                                <div class="articleImages">
+                                    <img src="/images/nebby/burst.avif" alt="A screenshot showing the custom burst shape I ported to After Effects using expressions.">
+                                </div>
                             </div>
                         </div>
                     </div>

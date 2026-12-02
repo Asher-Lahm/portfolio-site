@@ -2,6 +2,7 @@
   --textColor: #FFFFFF;
   --headerTextColor: #FFFFFF;
   --hoverHeaderColor: #b2e7f5;
+  --clickedLinkColor: #9ffffa;
   --titleColor: #FFFFFF;
   --linkColor: #FFFFFF;
   --hoverColor: #b2e7f5;
@@ -216,6 +217,7 @@ canvas {
   transform: scale(1.05);
 }
 
+
 .projectPageShowcase {
   border: white;
   background-color: rgba(255, 255, 255, 0.25);
@@ -319,6 +321,14 @@ canvas {
   margin: var(--bigMargin) auto 10px auto;
   text-align: center;
   color: var(--textColor);
+}
+
+
+.logoImage {
+  height: clamp(10px, 25vw, 40rem);
+  margin: var(--bigMargin) auto 10px auto;
+  width: auto;
+  display: block;
 }
 
 header nav ul {
@@ -448,7 +458,7 @@ nav a:hover {
   max-width: calc(var(--showcasePanelHeight) - 100px); 
   width: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--borderCurve);
   flex: 1 1 auto;
   min-height: 0px;
   margin: 0px;
@@ -471,7 +481,7 @@ nav a:hover {
   max-width: var(--showcasePanelHeight); 
   width: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--borderCurve);
   flex: 1 1 auto;
   min-height: 0px;
   margin: 0px;
@@ -493,11 +503,12 @@ nav a:hover {
   height: calc(calc(var(--showcasePanelHeight) / 2) - calc(var(--smallMargin) / 2)); 
   width: 50%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--borderCurve);
   flex: 1 1 auto;
   min-height: 0px;
   margin: 0px;
   filter: drop-shadow(2px 2px 7px rgba(0, 0, 0, 0.2));
+
 }
 
 .projectDetails {
@@ -554,11 +565,16 @@ nav a:hover {
   margin: 0px;
 }
 
+.projectDescription p a {
+  margin: 0px;
+  padding: 0px;
+
+}
+
 .projectDescription p {
   margin-bottom: 10px;
   font-size: clamp(15px, 3vw, 1.4rem);
 }
-
 .projectDescription p:first-of-type {
   margin-top: 10px;
 }
