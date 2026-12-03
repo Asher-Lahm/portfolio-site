@@ -1,6 +1,6 @@
 
 :root {
-  --textColor: #000000;
+  --textColor: #45526b;
   --headerTextColor: #FFFFFF;
   --hoverHeaderColor: #b2e7f5;
   --titleColor: #FFFFFF;
@@ -9,11 +9,11 @@
   --highlightColor: #f0ba28;
   --backgroundColor: #d1dbe7;
   --backgroundSecondaryColor: #b3b7c2;
-  --headerColor: #e67330;
+  --headerColor: #e48e3d;
   --headerBottom: #285ab6;
   --openButtonColor: #478db8;
   --openButtonHoverColor: #33b95b;
-  --footerTop: #d87829;
+  --footerTop: #c77b3c;
   --footerColor: #442314;
   --footerHeaderColor: #e0def5;
   --footerTextColor: #f7f6ff;
@@ -24,10 +24,10 @@
   --softwareButtonHoverColor: rgb(78, 196, 123);
   --motionButtonColor: rgb(84, 30, 184);
   --motionButtonHoverColor: rgb(123, 48, 184);
-  --buttonSectionColor: #e9b381;
+  --buttonSectionColor: #b0c7dd;
   --buttonSectionText: #101118;
-  --burstShape1: rgb(77, 127, 219);
-  --burstShape2: rgb(104, 170, 194);
-  --burstShape3: rgb(245, 146, 34);
+  --burstShape1: rgb(90, 125, 189);
+  --burstShape2: rgb(136, 191, 211);
+  --burstShape3: rgb(226, 145, 53);
 
 }
