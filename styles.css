@@ -64,7 +64,7 @@
   }
 
   .websiteButton {
-    height: 40vh;
+    height: 30vh;
   }
 
   .contactInfo {
@@ -91,7 +91,7 @@
   }
 
   .websiteButton {
-    height: 50vh;
+    height: 40vh;
   }
 }
 
@@ -711,6 +711,7 @@ nav a:hover {
   flex: 1 1 auto;
   min-height: 0px;
   text-decoration: none;
+  border-radius: var(--borderCurve);
   transition: transform, 0.2s ease, background-color 0.2s ease;
   filter: drop-shadow(2px 2px 6px rgba(0, 0, 0, 0.4));
 }
@@ -723,6 +724,47 @@ nav a:hover {
 .websiteButton:hover {
   transform: scale(1.05);
   filter: drop-shadow(10px 10px 8px rgba(0, 0, 0, 0.4));
+}
+
+.gradientDiv {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+  border-radius: var(--borderCurve);
+  object-fit: cover;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .1) 0%, rgba(0, 0, 0, .6) 100%);
+}
+
+.buttonImage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+  padding: 0px;
+  border-radius: var(--borderCurve);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.buttonImageHover {
+  opacity: 0;
+  transition: opacity, 0.2s ease, background-color 0.2s ease;
+}
+
+.websiteButton:hover > .buttonImageHover {
+  opacity: 100;
+  transition: opacity, 0.2s ease, background-color 0.2s ease;
 }
 
 #softwareButton {
