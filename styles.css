@@ -357,6 +357,7 @@ canvas {
 
 .logoImage {
   height: clamp(200px, 25vw, 40rem);
+  max-width: 100%;
   margin: var(--bigMargin) auto 10px auto;
   width: auto;
   display: block;
