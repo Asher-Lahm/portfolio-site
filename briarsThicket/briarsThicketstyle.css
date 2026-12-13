@@ -1,0 +1,40 @@
+
+:root {
+  --textColor: #000000;
+  --headerTextColor: #FFFFFF;
+  --hoverHeaderColor: #b2e7f5;
+  --titleColor: #FFFFFF;
+  --linkColor: #FFFFFF;
+  --hoverColor: #b2e7f5;
+  --highlightColor: #f0ba28;
+  --backgroundColor: #1c3a3e;
+  --backgroundSecondaryColor: #0b1e2b;
+  --headerColor: #b94793;
+  --headerBottom: #285ab6;
+  --openButtonColor: #478db8;
+  --openButtonHoverColor: #33b95b;
+  --footerTop: #b94793;
+  --footerColor: #1d1347;
+  --footerHeaderColor: #e0def5;
+  --footerTextColor: #f7f6ff;
+  --footerLinkColor: #d9fd95;
+  --bottomTextColor: #3a316e;
+  --backButtonColor: #f56;
+  --softwareButtonColor: rgb(21, 145, 150);
+  --softwareButtonHoverColor: rgb(78, 196, 123);
+  --motionButtonColor: rgb(84, 30, 184);
+  --motionButtonHoverColor: rgb(123, 48, 184);
+  --buttonSectionColor: #1c5e5e;
+  --buttonSectionText: #f1f1f1;
+  --burstShape1: #23a591;
+  --burstShape3: #267c6f;
+  --burstShape2: #b94793;
+}
+
+.smallCaption a {
+  color: var(--footerLinkColor);
+}
+
+.smallCaption a:visited {
+  color: var(--footerLinkColor);
+}

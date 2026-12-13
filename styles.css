@@ -122,7 +122,7 @@ html {
 
 main {
   color: var(--textColor);
-  overflow-y: hidden;
+  overflow-y: visible;
 }
 
 body p {

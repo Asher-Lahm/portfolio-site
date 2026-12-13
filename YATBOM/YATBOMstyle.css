@@ -30,3 +30,11 @@
   --burstShape2: #233e48;
   --burstShape3: #f8af2d;
 }
+
+.smallCaption a {
+  color: var(--footerLinkColor);
+}
+
+.smallCaption a:visited {
+  color: var(--footerLinkColor);
+}
